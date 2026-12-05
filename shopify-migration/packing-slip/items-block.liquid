@@ -1,0 +1,106 @@
+  <div class="order-container">
+    {% comment %}
+    Online Blinds production packing slip (2026-11-28).
+    Replaces the default line-item list: one block per blind with its readable
+    order details. Properties starting with "_" (LPO values, codes) and LPO's
+    old "Product options" helper lines are skipped. Lines are grouped by
+    product title, keeping the order's own order inside each group.
+    The original template is saved as "Packing Slip - original backup (Nov 2026)".
+    {% endcomment %}
+    {% assign ob_titles = '|' %}
+    {% assign ob_blind_lines = 0 %}
+    {% assign ob_blind_qty = 0 %}
+    {% for line_item in line_items_in_shipment %}
+      {% if line_item.title == 'Product options' %}{% continue %}{% endif %}
+      {% assign ob_key = '|' | append: line_item.title | append: '|' %}
+      {% unless ob_titles contains ob_key %}
+        {% assign ob_titles = ob_titles | append: line_item.title | append: '|' %}
+      {% endunless %}
+      {% assign ob_has = false %}
+      {% for property in line_item.properties %}
+        {% assign ob_first = property.first | slice: 0 %}
+        {% if property.last != blank and ob_first != '_' %}{% assign ob_has = true %}{% endif %}
+      {% endfor %}
+      {% if ob_has %}
+        {% assign ob_blind_lines = ob_blind_lines | plus: 1 %}
+        {% assign ob_blind_qty = ob_blind_qty | plus: line_item.shipping_quantity %}
+      {% endif %}
+    {% endfor %}
+    <div class="order-container-header">
+      <div class="order-container-header-left-content">
+        <p class="subtitle-bold to-uppercase">
+          Items{% if ob_blind_qty > 0 %} &mdash; {{ ob_blind_qty }} {% if ob_blind_qty == 1 %}blind{% else %}blinds{% endif %}{% endif %}
+        </p>
+      </div>
+      <div class="order-container-header-right-content">
+        <p class="subtitle-bold to-uppercase">
+          Quantity
+        </p>
+      </div>
+    </div>
+
+    {% assign desired_image_size = 58 %}
+    {% assign resolution_adjusted_size = desired_image_size | times: 300 | divided_by: 72 | ceil %}
+    {% capture effective_image_dimensions %}
+      {{ resolution_adjusted_size }}x{{ resolution_adjusted_size }}
+    {% endcapture %}
+
+    {% assign ob_n = 0 %}
+    {% assign ob_title_list = ob_titles | split: '|' %}
+    {% for ob_title in ob_title_list %}
+      {% if ob_title == blank %}{% continue %}{% endif %}
+      {% for line_item in line_items_in_shipment %}
+        {% if line_item.title != ob_title %}{% continue %}{% endif %}
+        {% assign ob_width = '' %}
+        {% assign ob_height = '' %}
+        {% assign ob_name = '' %}
+        {% assign ob_room = '' %}
+        {% assign ob_has = false %}
+        {% for property in line_item.properties %}
+          {% assign ob_first = property.first | slice: 0 %}
+          {% if property.last == blank or ob_first == '_' %}{% continue %}{% endif %}
+          {% assign ob_has = true %}
+          {% case property.first %}
+            {% when 'Width' %}{% assign ob_width = property.last %}
+            {% when 'Height' %}{% assign ob_height = property.last %}
+            {% when 'Blind Name' %}{% assign ob_name = property.last %}
+            {% when 'Room Type' %}{% assign ob_room = property.last %}
+          {% endcase %}
+        {% endfor %}
+        {% if ob_has %}{% assign ob_n = ob_n | plus: 1 %}{% endif %}
+        <div class="ob-item">
+          <div class="ob-item-head">
+            <div class="ob-num">{% if ob_has %}{{ ob_n }}/{{ ob_blind_lines }}{% endif %}</div>
+__OB_IMAGE__
+            <div class="ob-item-title">
+              <p class="ob-title">{{ line_item.title }}</p>
+              {% if line_item.variant_title != blank %}<p class="ob-sub">{{ line_item.variant_title }}</p>{% endif %}
+              {% if line_item.sku != blank %}<p class="ob-sub">SKU {{ line_item.sku }}</p>{% endif %}
+              {% if ob_has %}
+                {% assign ob_room_label = ob_room | replace: '-', ' ' %}
+                <p class="ob-name">Blind name: <strong>{% if ob_name != blank %}{{ ob_name }}{% else %}&mdash;{% endif %}</strong>{% if ob_room != blank %} ({{ ob_room_label | slice: 0 | upcase }}{{ ob_room_label | slice: 1, 200 }}){% endif %}</p>
+              {% endif %}
+            </div>
+            <div class="ob-qty">
+              <span>Qty {{ line_item.shipping_quantity }}{% if line_item.shipping_quantity != line_item.quantity %} of {{ line_item.quantity }}{% endif %}</span>
+              {% if ob_has %}<span class="ob-tick"></span>{% endif %}
+            </div>
+          </div>
+          {% if ob_has %}
+            <div class="ob-details">
+              {% if ob_width != blank or ob_height != blank %}
+                <div class="ob-detail ob-size"><span class="ob-label">Size</span> {{ ob_width }} &times; {{ ob_height }}</div>
+              {% endif %}
+              {% for property in line_item.properties %}
+                {% assign ob_first = property.first | slice: 0 %}
+                {% if property.last == blank or ob_first == '_' %}{% continue %}{% endif %}
+                {% if property.first == 'Width' or property.first == 'Height' or property.first == 'Blind Name' or property.first == 'Room Type' %}{% continue %}{% endif %}
+                {% assign ob_value = property.last | replace: '-', ' ' %}
+                <div class="ob-detail"><span class="ob-label">{{ property.first }}</span> {{ ob_value | slice: 0 | upcase }}{{ ob_value | slice: 1, 500 }}</div>
+              {% endfor %}
+            </div>
+          {% endif %}
+        </div>
+      {% endfor %}
+    {% endfor %}
+  </div>

@@ -1,0 +1,68 @@
+
+  /* Online Blinds production packing slip (2026-11-28) */
+  .ob-item {
+    border-top: 1px solid #d9d9d9;
+    padding: 10px 0 12px;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  .ob-item-head {
+    display: flex;
+    align-items: flex-start;
+  }
+  .ob-num {
+    flex: 0 0 44px;
+    font-weight: 700;
+    font-size: 13px;
+    padding-top: 2px;
+  }
+  .ob-item-head .flex-line-item-img {
+    margin-right: 12px;
+  }
+  .ob-item-title {
+    flex: 1 1 auto;
+  }
+  .ob-item-title p {
+    margin: 0;
+  }
+  .ob-title {
+    font-weight: 700;
+  }
+  .ob-sub {
+    color: #555;
+    font-size: 11px;
+  }
+  .ob-item-title .ob-name {
+    margin-top: 4px;
+    font-size: 14px;
+  }
+  .ob-qty {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+    padding-left: 12px;
+  }
+  .ob-tick {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    margin-left: 10px;
+    border: 1.5px solid #000;
+  }
+  .ob-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3px 24px;
+    margin: 8px 0 0 44px;
+    font-size: 12px;
+  }
+  .ob-label {
+    color: #555;
+  }
+  .ob-label::after {
+    content: ":";
+  }
+  .ob-size {
+    font-weight: 700;
+  }

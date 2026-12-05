@@ -1,4 +1,5 @@
 import { getAdminApiUrl, getAdminHeaders, validateShopifyConfig } from './shopify-admin';
+import { isRetiredPromoCode } from '@/data/promotions';
 
 export interface ResolvedDiscount {
   code: string;
@@ -76,7 +77,7 @@ interface CodeDiscountNodeResponse {
  */
 export async function resolveDiscountCode(rawCode: string): Promise<ResolvedDiscount | null> {
   const code = rawCode.trim();
-  if (!code) return null;
+  if (!code || isRetiredPromoCode(code)) return null;
 
   validateShopifyConfig();
 

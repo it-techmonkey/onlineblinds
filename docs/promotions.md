@@ -2,6 +2,13 @@
 
 Added 4 November 2026. Everything is set in one file, `src/data/promotions.ts`, which both the Next.js site and the Shopify theme use.
 
+## Christmas Sale — December 2026
+
+- The announcement bar and first homepage slide lead with “Christmas Sale” and “Up to 60% off”. The default `XMASOFF` code gives an extra 20% off. The homepage sale slide appears before any merchant-configured slides.
+- `BLKFRIDAY60` has been removed from the coupon picker. A saved Black Friday selection falls back to `XMASOFF`, and cart code handling removes the retired discount while preserving other applicable codes.
+- The Christmas presentation is controlled by `CHRISTMAS_PROMOTION.enabled` in `src/data/promotions.ts`. It has no countdown or automatic end date. The Shopify discount's redemption window is managed in Shopify.
+- Published to the live Shopify theme on 5 December 2026. Shopify confirms `BLKFRIDAY60` is expired and `XMASOFF` is active at 20%. The previous theme files are backed up in `.shopify-work/christmas-sale/live-backup/`.
+
 ## Black Friday campaign — November 2026
 
 - Shared campaign settings: `BLACK_FRIDAY_PROMOTION` in `src/data/promotions.ts`.
@@ -35,9 +42,9 @@ Added 4 November 2026. Everything is set in one file, `src/data/promotions.ts`, 
 
 | Feature | Where |
 |---|---|
-| Code picker in the announcement bar. It shows one code, with a dropdown of all four 20% codes: `BLKFRIDAY60` (default), `XMASOFF`, `BOXOFF`, `NEWYROFF`. The choice is remembered in the browser. | `src/components/layout/AnnouncementBar.tsx` |
+| Code picker in the announcement bar. It shows one code, with a dropdown of three 20% codes: `XMASOFF` (default), `BOXOFF`, `NEWYROFF`. The choice is remembered in the browser. | `src/components/layout/AnnouncementBar.tsx` |
 | The chosen code beside the product price. | `src/components/product/PromoCodeBadge.tsx` |
-| The cart applies the chosen code automatically. If the customer removes it, it isn't added again that visit. A cart holds at most one of the four codes, plus other codes such as `SUBSCRIBE15`. | `src/app/cart/page.tsx`, `src/context/CartContext.tsx`, `shopify-src/cart-design.tsx` |
+| The cart applies the chosen code automatically. If the customer removes it, it isn't added again that visit. A cart holds at most one of the three codes, plus other codes such as `SUBSCRIBE15`. | `src/app/cart/page.tsx`, `src/context/CartContext.tsx`, `shopify-src/cart-design.tsx` |
 | "Sign up and get 15% off" popup after 5 seconds. Shown once per visitor: never again after signing up, and not for 7 days after closing it. It reveals `SUBSCRIBE15`. The home page signup form gives the same code. | `src/components/layout/SignupPopup.tsx`, `src/components/home/EmailCapture.tsx` |
 | Base prices up 25% (`BASE_PRICE_MULTIPLIER = 1.25`). Only the size price from the price tables and the replacement slat prices go up. Extras such as motors, brackets and cassettes do not. | `src/lib/server/pricing.service.ts`, `src/lib/vertical-blinds.ts` |
 
@@ -45,7 +52,7 @@ Discount totals follow Shopify's rule: percentage codes are each taken from the 
 
 ### Shopify settings this relies on
 
-- All five codes must be **Amount off order** codes set to **combine with other order discounts**. Otherwise Shopify keeps only the better code at checkout.
+- The four offered codes must be **Amount off order** codes set to **combine with other order discounts**. Otherwise Shopify keeps only the better code at checkout.
 - `SUBSCRIBE15` is limited to the **Email subscribers** segment. Both signup forms subscribe the customer: the live site through `/api/newsletter/subscribe`, the Shopify theme through Shopify's own customer form.
 
 ## Change the codes

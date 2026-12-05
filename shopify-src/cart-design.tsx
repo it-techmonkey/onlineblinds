@@ -3,7 +3,7 @@ import { Image, Link, formatPriceWithCurrency } from './adapters/runtime';
 import { EmptyCart } from './catalog';
 import InstallationServiceInfo from '@/components/product/customization/InstallationServiceInfo';
 import { getInstallationServicePrice, getInstallationServiceTier } from '@/lib/pricing';
-import { isPromoCode } from '@/data/promotions';
+import { isPromoCode, isRetiredPromoCode } from '@/data/promotions';
 import { readPromoCode } from '@/hooks/usePromoCode';
 
 // The live site adds installation once per order, priced by the number of blinds.
@@ -16,7 +16,7 @@ const takeFlag = (key: string) => { try { const value = sessionStorage.getItem(k
 const isInstallation = (item: any) => item.handle === INSTALLATION_HANDLE;
 // Set for this visit once the customer removes the announcement bar code.
 const PROMO_DISMISSED_KEY = 'ob-promo-dismissed';
-const appliedCodes = (cart: any): string[] => (cart.discount_codes || []).filter((d: any) => d.applicable).map((d: any) => d.code);
+const appliedCodes = (cart: any): string[] => (cart.discount_codes || []).filter((d: any) => d.applicable && !isRetiredPromoCode(d.code)).map((d: any) => d.code);
 const sameCode = (a: string, b: string) => a.toUpperCase() === b.toUpperCase();
 // Only one announcement bar code at a time; other codes (newsletter) are kept beside it.
 const codesWith = (cart: any, code: string) => [...appliedCodes(cart).filter(c => !sameCode(c, code) && !(isPromoCode(c) && isPromoCode(code))), code];
@@ -74,7 +74,12 @@ export function CartDesign({ cart: initialCart }: any) {
       // Apply the code picked in the announcement bar unless one is already
       // applied or the customer removed it this visit.
       let dismissed = false; try { dismissed = Boolean(sessionStorage.getItem(PROMO_DISMISSED_KEY)); } catch {}
-      if (!dismissed && next.items.some((i: any) => !isInstallation(i)) && !appliedCodes(next).some(isPromoCode)) next = (await addCode(next, readPromoCode()))[0];
+      const codes = appliedCodes(next);
+      if (!dismissed && next.items.some((i: any) => !isInstallation(i)) && !codes.some(isPromoCode)) {
+        next = (await addCode(next, readPromoCode()))[0];
+      } else if (next.discount_codes?.some((discount: { code: string }) => isRetiredPromoCode(discount.code))) {
+        next = await post('cart/update.js', { discount: codes.join(',') });
+      }
       // Fallback Buy Now (added through the cart): continue straight to checkout.
       if (takeFlag('ob-buy-now') && checkoutAllowed(next)) window.location.href = root() + 'checkout';
       return next;
@@ -95,6 +100,7 @@ export function CartDesign({ cart: initialCart }: any) {
   const clearCart = () => run(() => post('cart/clear.js', {}));
   const applyCoupon = async () => {
     const code = coupon.trim(); if (!code || busy) return;
+    if (isRetiredPromoCode(code)) { setCouponError('Invalid discount code'); return; }
     setCouponError(null);
     await run(async () => {
       const [next, accepted] = await addCode(cart, code);
