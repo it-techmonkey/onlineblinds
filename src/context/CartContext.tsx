@@ -7,7 +7,7 @@ import { trackShopifyAddToCart } from '@/lib/shopify-analytics';
 import { trackAddToCart, trackRemoveFromCart } from '@/lib/gtm';
 import { getInstallationServicePrice } from '@/lib/pricing';
 import { getDraftOrderStatus } from '@/lib/api';
-import { isPromoCode } from '@/data/promotions';
+import { isPromoCode, isRetiredPromoCode } from '@/data/promotions';
 
 const CartContext = createContext<CartContextType | undefined>(undefined);
 
@@ -91,7 +91,7 @@ const withDiscount = (discounts: CartDiscount[], discount: CartDiscount) => {
 
 const readSavedDiscounts = (parsedCart: { discounts?: unknown; discount?: unknown }): CartDiscount[] => {
   const isDiscount = (value: unknown): value is CartDiscount =>
-    Boolean(value) && typeof (value as CartDiscount).code === 'string';
+    Boolean(value) && typeof (value as CartDiscount).code === 'string' && !isRetiredPromoCode((value as CartDiscount).code);
   if (Array.isArray(parsedCart.discounts)) return parsedCart.discounts.filter(isDiscount);
   // Carts saved before several codes were allowed.
   return isDiscount(parsedCart.discount) ? [parsedCart.discount] : [];

@@ -25,40 +25,27 @@ export interface PromoCoupon {
 
 /** Codes offered in the announcement bar dropdown. Only one applies at a time. */
 export const PROMO_COUPONS: PromoCoupon[] = [
-  { code: 'BLKFRIDAY60', label: 'Black Friday', percentOff: 20 },
   { code: 'XMASOFF', label: 'Christmas', percentOff: 20 },
   { code: 'BOXOFF', label: 'Boxing Day', percentOff: 20 },
   { code: 'NEWYROFF', label: 'New Year', percentOff: 20 },
 ];
 
-export const DEFAULT_PROMO_CODE = 'BLKFRIDAY60';
+export const DEFAULT_PROMO_CODE = 'XMASOFF';
 
-/** UK is on GMT in November. The sale includes the final minute of 30 November. */
-export const BLACK_FRIDAY_PROMOTION = {
-  name: 'Black Friday',
+export const CHRISTMAS_PROMOTION: { enabled: boolean; name: string; headline: string } = {
+  enabled: true,
+  name: 'Christmas Sale',
   headline: 'Up to 60% off',
-  finalDaysSeconds: 3 * 24 * 60 * 60,
-  endsAt: '2026-12-01T00:00:00Z',
-  shortDeadlineLabel: 'Ends 30 November',
-  deadlineLabel: 'Ends 30 November · 11:59 pm UK time',
-} as const;
+};
 
-/** A fixed deadline, independent of the visitor's timezone; never resets. */
-export function getBlackFridaySeconds(now: number = Date.now()): number {
-  return Math.max(0, Math.ceil((Date.parse(BLACK_FRIDAY_PROMOTION.endsAt) - now) / 1000));
+/** Recognise the retired code in existing carts and direct discount requests. */
+export function isRetiredPromoCode(code: string): boolean {
+  return code.trim().toUpperCase() === 'BLKFRIDAY60';
 }
 
 /** Price for the selected blind with one promotional code, rounded to pennies. */
 export function getPromoPrice(price: number, percentOff: number): number {
   return Math.round((price * (1 - percentOff / 100) + Number.EPSILON) * 100) / 100;
-}
-
-export function formatSaleCountdown(seconds: number): string {
-  const pad = (value: number) => String(value).padStart(2, '0');
-  const days = Math.floor(seconds / 86400);
-  const hours = Math.floor((seconds % 86400) / 3600);
-  const minutes = Math.floor((seconds % 3600) / 60);
-  return `${days > 0 ? `${days}d ` : ''}${pad(hours)}:${pad(minutes)}:${pad(seconds % 60)}`;
 }
 
 /**

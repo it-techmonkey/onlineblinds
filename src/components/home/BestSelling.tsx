@@ -50,7 +50,7 @@ const BestSelling = async () => {
   }
 
   return (
-    <section id="black-friday-bestsellers" className="scroll-mt-24 bg-neutral-50 py-16 md:py-24 border-y border-border/60">
+    <section id="bestsellers" className="scroll-mt-24 bg-neutral-50 py-16 md:py-24 border-y border-border/60">
       <div className="max-w-[1280px] mx-auto px-5 md:px-8">
         <BestSellerHeading />
 

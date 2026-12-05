@@ -1,19 +1,17 @@
 'use client';
 
 import { useState } from 'react';
-import { BLACK_FRIDAY_PROMOTION, PROMO_COUPONS, findPromoCoupon, getPromoPrice } from '@/data/promotions';
+import { CHRISTMAS_PROMOTION, PROMO_COUPONS, findPromoCoupon, getPromoPrice } from '@/data/promotions';
 import { formatPriceWithCurrency } from '@/lib/api';
 import { usePromoCode } from '@/hooks/usePromoCode';
-import { useBlackFridaySale } from '@/hooks/useBlackFridaySale';
 
 // The code picked in the announcement bar, shown beside the product price.
 // Click to copy.
 const PromoCodeBadge = ({ price, currency = 'GBP', from = false }: { price?: number; currency?: string; from?: boolean }) => {
-  const sale = useBlackFridaySale();
   const [code] = usePromoCode();
   const [copied, setCopied] = useState(false);
   const coupon = findPromoCoupon(code) ?? PROMO_COUPONS[0];
-  const codePrice = sale.active && typeof price === 'number' && Number.isFinite(price) && price > 0
+  const codePrice = CHRISTMAS_PROMOTION.enabled && typeof price === 'number' && Number.isFinite(price) && price > 0
     ? getPromoPrice(price, coupon.percentOff)
     : null;
 
@@ -37,7 +35,7 @@ const PromoCodeBadge = ({ price, currency = 'GBP', from = false }: { price?: num
           <span className="text-[20px] font-semibold leading-tight text-primary">{from ? 'From ' : ''}{formatPriceWithCurrency(codePrice, currency)}</span>
           <span className="text-[12px] text-muted">with code</span>
         </> : <>
-          {sale.active && <span className="text-[10px] font-semibold uppercase tracking-wide text-muted">{BLACK_FRIDAY_PROMOTION.name} ·</span>}
+          {CHRISTMAS_PROMOTION.enabled && <span className="text-[10px] font-semibold uppercase tracking-wide text-[#14352b]">{CHRISTMAS_PROMOTION.name} ·</span>}
           <span className="text-[11px] font-semibold text-primary">Extra {coupon.percentOff}% off</span>
         </>}
         <span className="text-[12px] font-bold tracking-wider text-foreground">{coupon.code}</span>

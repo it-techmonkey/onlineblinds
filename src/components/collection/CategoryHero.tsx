@@ -1,8 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import { BLACK_FRIDAY_PROMOTION } from '@/data/promotions';
-import { useBlackFridaySale } from '@/hooks/useBlackFridaySale';
+import { CHRISTMAS_PROMOTION } from '@/data/promotions';
 
 interface CategoryHeroProps {
   title: string;
@@ -66,7 +65,6 @@ const getHeroImage = (title: string, slug?: string): string => {
 };
 
 export default function CategoryHero({ title, slug, description, productCount }: CategoryHeroProps) {
-  const sale = useBlackFridaySale();
   const image = getHeroImage(title, slug);
   const isComingSoon = productCount === 0;
 
@@ -89,10 +87,9 @@ export default function CategoryHero({ title, slug, description, productCount }:
       {/* Content Container */}
       <div className="absolute inset-0 z-[2] flex items-center justify-center">
         <div className="flex flex-col gap-[8px] items-start max-w-[1280px] px-[24px] w-full">
-          {sale.active && !isComingSoon && !title.startsWith('Search Results') && (
-            <span className="mb-1 inline-flex items-center gap-2 rounded-full border border-white/20 bg-[#191919]/60 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-white md:text-[11px]">
-              <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-red-400" />
-              {BLACK_FRIDAY_PROMOTION.name} · {BLACK_FRIDAY_PROMOTION.headline}
+          {CHRISTMAS_PROMOTION.enabled && !isComingSoon && !title.startsWith('Search Results') && (
+            <span className="mb-1 inline-flex items-center gap-2 rounded-full border border-[#f2d5a1]/45 bg-[#14352b] px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#fff1d9] md:text-[11px]">
+              {CHRISTMAS_PROMOTION.name} · {CHRISTMAS_PROMOTION.headline}
             </span>
           )}
           {/* Product Count Label */}
