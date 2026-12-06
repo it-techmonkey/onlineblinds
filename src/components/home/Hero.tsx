@@ -3,8 +3,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
-import { CHRISTMAS_PROMOTION, PROMO_COUPONS, findPromoCoupon } from '@/data/promotions';
-import { usePromoCode } from '@/hooks/usePromoCode';
+import { CHRISTMAS_COUPON, CHRISTMAS_PROMOTION } from '@/data/promotions';
 
 interface HeroSlide {
   src: string;
@@ -57,8 +56,6 @@ const christmasSlide: HeroSlide = {
 
 // The sale leads the carousel, followed by the Shopify editor or default slides.
 const Hero = ({ customSlides, interval = INTERVAL_MS }: { customSlides?: HeroSlide[]; interval?: number }) => {
-  const [code] = usePromoCode();
-  const coupon = findPromoCoupon(code) ?? PROMO_COUPONS[0];
   const regularSlides = customSlides?.length ? customSlides : defaultSlides;
   const slides = CHRISTMAS_PROMOTION.enabled ? [christmasSlide, ...regularSlides] : regularSlides;
   const [current, setCurrent] = useState(0);
@@ -90,7 +87,7 @@ const Hero = ({ customSlides, interval = INTERVAL_MS }: { customSlides?: HeroSli
 
   const handleCopy = async () => {
     try {
-      await navigator.clipboard.writeText(coupon.code);
+      await navigator.clipboard.writeText(CHRISTMAS_COUPON.code);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
@@ -114,6 +111,7 @@ const Hero = ({ customSlides, interval = INTERVAL_MS }: { customSlides?: HeroSli
             className={`object-cover transition-transform duration-8000 ease-out motion-reduce:transition-none ${slide === christmasSlide ? 'object-[94%_center] sm:object-center' : ''} ${i === currentIndex ? 'scale-105' : 'scale-100'}`}
             priority={i === 0}
           />
+          {slide === christmasSlide && <span aria-hidden="true" className="christmas-hero-glow" />}
         </div>
       ))}
 
@@ -142,11 +140,11 @@ const Hero = ({ customSlides, interval = INTERVAL_MS }: { customSlides?: HeroSli
 
             {isMainOffer && (
               <div className="space-y-2 border-l-2 border-[#d8af70] pl-4">
-                <p className="text-[16px] font-medium text-white sm:text-[18px]">Take an extra {coupon.percentOff}% off</p>
+                <p className="text-[16px] font-medium text-white sm:text-[18px]">Take an extra {CHRISTMAS_COUPON.percentOff}% off</p>
                 <div className="flex flex-wrap items-center gap-2 text-[12px] text-white/75 sm:text-[13px]">
                   <span>with code</span>
-                  <button type="button" onClick={handleCopy} aria-label={`Copy discount code ${coupon.code}`} className="inline-flex items-center gap-2 rounded border border-white/25 bg-white/10 px-2.5 py-1 font-semibold tracking-wider text-white transition-colors hover:bg-white/20">
-                    {copied ? 'Copied' : coupon.code}
+                  <button type="button" onClick={handleCopy} aria-label={`Copy discount code ${CHRISTMAS_COUPON.code}`} className="inline-flex items-center gap-2 rounded border border-white/25 bg-white/10 px-2.5 py-1 font-semibold tracking-wider text-white transition-colors hover:bg-white/20">
+                    {copied ? 'Copied' : CHRISTMAS_COUPON.code}
                     <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="9" y="9" width="13" height="13" rx="2" /><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" /></svg>
                   </button>
                   <span role="status" className="sr-only">{copied ? 'Code copied' : ''}</span>

@@ -17,20 +17,10 @@ export function upliftBasePrice(price: number): number {
   return Math.round((price * BASE_PRICE_MULTIPLIER + Number.EPSILON) * 100) / 100;
 }
 
-export interface PromoCoupon {
-  code: string;
-  label: string;
-  percentOff: number;
-}
+export const CHRISTMAS_COUPON = { code: 'XMASOFF', percentOff: 20 } as const;
 
-/** Codes offered in the announcement bar dropdown. Only one applies at a time. */
-export const PROMO_COUPONS: PromoCoupon[] = [
-  { code: 'XMASOFF', label: 'Christmas', percentOff: 20 },
-  { code: 'BOXOFF', label: 'Boxing Day', percentOff: 20 },
-  { code: 'NEWYROFF', label: 'New Year', percentOff: 20 },
-];
-
-export const DEFAULT_PROMO_CODE = 'XMASOFF';
+// Keep previously offered seasonal codes mutually exclusive when entered in a cart.
+const SEASONAL_COUPON_CODES = [CHRISTMAS_COUPON.code, 'BOXOFF', 'NEWYROFF'];
 
 export const CHRISTMAS_PROMOTION: { enabled: boolean; name: string; headline: string } = {
   enabled: true,
@@ -50,7 +40,7 @@ export function getPromoPrice(price: number, percentOff: number): number {
 
 /**
  * Newsletter signup code, shown after signing up (popup and home page form).
- * In Shopify it is limited to email subscribers and combines with the codes above.
+ * In Shopify it is limited to email subscribers and can combine with a seasonal code.
  * Keep the value on one line: the Shopify build reads it.
  */
 export const NEWSLETTER_DISCOUNT_CODE = 'SUBSCRIBE15';
@@ -63,12 +53,5 @@ export const SIGNUP_POPUP_DELAY_SECONDS = 5;
 export const SIGNUP_POPUP_SNOOZE_DAYS = 7;
 
 export function isPromoCode(code: string): boolean {
-  const upper = code.trim().toUpperCase();
-  return PROMO_COUPONS.some((c) => c.code === upper);
-}
-
-export function findPromoCoupon(code: string | null | undefined): PromoCoupon | undefined {
-  if (!code) return undefined;
-  const upper = code.trim().toUpperCase();
-  return PROMO_COUPONS.find((c) => c.code === upper);
+  return SEASONAL_COUPON_CODES.includes(code.trim().toUpperCase());
 }

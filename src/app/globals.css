@@ -131,6 +131,63 @@ main {
 }
 .animate-slide-up-fade { animation: slide-up-fade 0.62s var(--motion-ease-emphasized) both; }
 
+/* Christmas sale accents */
+.christmas-announcement {
+  background: linear-gradient(105deg, #102e25, #1a3d30 53%, #102e25);
+  border-image: linear-gradient(90deg, transparent 8%, rgb(242 213 161 / 56%), transparent 92%) 1;
+}
+
+.christmas-hero-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 98% 48%, rgb(247 198 126 / 17%), transparent 38%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .christmas-hero-glow::before,
+  .christmas-hero-glow::after {
+    position: absolute;
+    inset: 0 2% 55% 65%;
+    animation: christmas-hero-snowfall 4s linear both;
+  }
+
+  .christmas-hero-glow::before {
+    content: "";
+    --snow-drift: 12px;
+    --snow-fall: 76px;
+    background:
+      radial-gradient(circle at 22% 10%, rgb(248 251 255 / 78%) 0.7px, transparent 2px),
+      radial-gradient(circle at 73% 17%, rgb(248 251 255 / 85%) 1px, transparent 2.6px),
+      radial-gradient(circle at 46% 37%, rgb(248 251 255 / 76%) 0.8px, transparent 2.2px),
+      radial-gradient(circle at 86% 51%, rgb(248 251 255 / 82%) 0.9px, transparent 2.4px);
+  }
+
+  @media (min-width: 40rem) {
+    .christmas-hero-glow::before,
+    .christmas-hero-glow::after {
+      inset: 0 2% 34% 53%;
+    }
+
+    .christmas-hero-glow::after {
+      content: "";
+      --snow-drift: -18px;
+      --snow-fall: 104px;
+      background:
+        radial-gradient(circle at 59% 7%, rgb(248 251 255 / 65%) 0.5px, transparent 1.8px),
+        radial-gradient(circle at 91% 25%, rgb(248 251 255 / 75%) 0.7px, transparent 2.1px),
+        radial-gradient(circle at 34% 30%, rgb(248 251 255 / 68%) 0.5px, transparent 1.9px),
+        radial-gradient(circle at 68% 56%, rgb(248 251 255 / 75%) 0.7px, transparent 2.2px);
+    }
+  }
+}
+
+@keyframes christmas-hero-snowfall {
+  0% { opacity: 0; transform: translate(0, 0); }
+  24%, 65% { opacity: 0.72; }
+  100% { opacity: 0; transform: translate(var(--snow-drift), var(--snow-fall)); }
+}
+
 /* Route-level section reveal */
 @keyframes polish-enter {
   from {

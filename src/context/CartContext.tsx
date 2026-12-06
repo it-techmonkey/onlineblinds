@@ -78,8 +78,7 @@ const calculateCartTotals = (items: CartItem[], installationService: boolean, di
   };
 };
 
-// Only one of the announcement bar codes applies at a time; any other code
-// (such as the newsletter code) is added alongside it.
+// Apply one seasonal code at a time while keeping other codes, such as the newsletter code.
 const withDiscount = (discounts: CartDiscount[], discount: CartDiscount) => {
   const code = discount.code.toUpperCase();
   const kept = discounts.filter(
