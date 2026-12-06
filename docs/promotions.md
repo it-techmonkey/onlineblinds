@@ -4,8 +4,8 @@ Added 4 November 2026. Everything is set in one file, `src/data/promotions.ts`, 
 
 ## Christmas Sale — December 2026
 
-- The announcement bar and first homepage slide lead with “Christmas Sale” and “Up to 60% off”. The default `XMASOFF` code gives an extra 20% off. The homepage sale slide appears before any merchant-configured slides.
-- `BLKFRIDAY60` has been removed from the coupon picker. A saved Black Friday selection falls back to `XMASOFF`, and cart code handling removes the retired discount while preserving other applicable codes.
+- The announcement bar and first homepage slide lead with “Christmas Sale” and “Up to 60% off”. `XMASOFF` gives an extra 20% off and is the only seasonal code featured. The homepage sale slide appears before any merchant-configured slides.
+- The coupon picker and saved selections were removed on 6 December. Cart code handling removes the retired `BLKFRIDAY60` discount while preserving other applicable codes.
 - The Christmas presentation is controlled by `CHRISTMAS_PROMOTION.enabled` in `src/data/promotions.ts`. It has no countdown or automatic end date. The Shopify discount's redemption window is managed in Shopify.
 - Published to the live Shopify theme on 5 December 2026. Shopify confirms `BLKFRIDAY60` is expired and `XMASOFF` is active at 20%. The previous theme files are backed up in `.shopify-work/christmas-sale/live-backup/`.
 
@@ -42,9 +42,9 @@ Added 4 November 2026. Everything is set in one file, `src/data/promotions.ts`, 
 
 | Feature | Where |
 |---|---|
-| Code picker in the announcement bar. It shows one code, with a dropdown of three 20% codes: `XMASOFF` (default), `BOXOFF`, `NEWYROFF`. The choice is remembered in the browser. | `src/components/layout/AnnouncementBar.tsx` |
-| The chosen code beside the product price. | `src/components/product/PromoCodeBadge.tsx` |
-| The cart applies the chosen code automatically. If the customer removes it, it isn't added again that visit. A cart holds at most one of the three codes, plus other codes such as `SUBSCRIBE15`. | `src/app/cart/page.tsx`, `src/context/CartContext.tsx`, `shopify-src/cart-design.tsx` |
+| Copyable `XMASOFF` in the announcement bar and homepage sale banner. | `src/components/layout/AnnouncementBar.tsx`, `src/components/home/Hero.tsx` |
+| `XMASOFF` beside the product price. | `src/components/product/PromoCodeBadge.tsx` |
+| The cart applies `XMASOFF` automatically when no seasonal code is already applied. If the customer removes it, it isn't added again that visit. A valid seasonal code can be used alongside other eligible codes such as `SUBSCRIBE15`. | `src/app/cart/page.tsx`, `src/context/CartContext.tsx`, `shopify-src/cart-design.tsx` |
 | "Sign up and get 15% off" popup after 5 seconds. Shown once per visitor: never again after signing up, and not for 7 days after closing it. It reveals `SUBSCRIBE15`. The home page signup form gives the same code. | `src/components/layout/SignupPopup.tsx`, `src/components/home/EmailCapture.tsx` |
 | Base prices up 25% (`BASE_PRICE_MULTIPLIER = 1.25`). Only the size price from the price tables and the replacement slat prices go up. Extras such as motors, brackets and cassettes do not. | `src/lib/server/pricing.service.ts`, `src/lib/vertical-blinds.ts` |
 
@@ -52,12 +52,12 @@ Discount totals follow Shopify's rule: percentage codes are each taken from the 
 
 ### Shopify settings this relies on
 
-- The four offered codes must be **Amount off order** codes set to **combine with other order discounts**. Otherwise Shopify keeps only the better code at checkout.
+- The seasonal and newsletter codes must be **Amount off order** codes set to **combine with other order discounts**. Otherwise Shopify keeps only the better code at checkout.
 - `SUBSCRIBE15` is limited to the **Email subscribers** segment. Both signup forms subscribe the customer: the live site through `/api/newsletter/subscribe`, the Shopify theme through Shopify's own customer form.
 
 ## Change the codes
 
-Edit `PROMO_COUPONS` or `DEFAULT_PROMO_CODE` in `src/data/promotions.ts`, then deploy the site and push the theme (see "Shopify theme" below). Each code must also exist in Shopify.
+Edit `CHRISTMAS_COUPON` in `src/data/promotions.ts` to change the featured code or discount amount. The code and discount must also be configured in Shopify. Rebuild and publish the theme to put the storefront change live.
 
 ## Roll back the price increase
 
@@ -98,7 +98,6 @@ node scripts/shopify-preview/push-live.mjs <changed files>
 
 The starting prices on collection pages (`snippets/ob-minimum-price.liquid`, `snippets/ob-minimum-prices-json.liquid`) come from `pricing.mjs`, so push them after a price change.
 
-## Turn off the popup or code picker
+## Turn off the signup popup
 
 - Popup: remove `<SignupPopup />` from `src/app/layout.tsx`, and the `signup-popup` line from `shopify-theme/layout/theme.liquid`.
-- Code picker: the bar shows the code at the top of `PROMO_COUPONS`. With one entry, the dropdown lists just that code.

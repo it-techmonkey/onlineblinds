@@ -3,8 +3,7 @@ import { Image, Link, formatPriceWithCurrency } from './adapters/runtime';
 import { EmptyCart } from './catalog';
 import InstallationServiceInfo from '@/components/product/customization/InstallationServiceInfo';
 import { getInstallationServicePrice, getInstallationServiceTier } from '@/lib/pricing';
-import { isPromoCode, isRetiredPromoCode } from '@/data/promotions';
-import { readPromoCode } from '@/hooks/usePromoCode';
+import { CHRISTMAS_COUPON, isPromoCode, isRetiredPromoCode } from '@/data/promotions';
 
 // The live site adds installation once per order, priced by the number of blinds.
 export const INSTALLATION_HANDLE = 'installation-service';
@@ -18,7 +17,7 @@ const isInstallation = (item: any) => item.handle === INSTALLATION_HANDLE;
 const PROMO_DISMISSED_KEY = 'ob-promo-dismissed';
 const appliedCodes = (cart: any): string[] => (cart.discount_codes || []).filter((d: any) => d.applicable && !isRetiredPromoCode(d.code)).map((d: any) => d.code);
 const sameCode = (a: string, b: string) => a.toUpperCase() === b.toUpperCase();
-// Only one announcement bar code at a time; other codes (newsletter) are kept beside it.
+// Apply one seasonal code at a time while keeping other codes, such as the newsletter code.
 const codesWith = (cart: any, code: string) => [...appliedCodes(cart).filter(c => !sameCode(c, code) && !(isPromoCode(c) && isPromoCode(code))), code];
 // Adds a code; if Shopify does not accept it, puts the previous codes back. Returns [cart, accepted].
 async function addCode(cart: any, code: string): Promise<[any, boolean]> {
@@ -71,12 +70,11 @@ export function CartDesign({ cart: initialCart }: any) {
       const old = replaced && next.items.find((i: any) => i.key === replaced);
       if (old && next.items.some((i: any) => i.key !== old.key && i.product_id === old.product_id && Number(i.properties?._cl_options_id) > Number(old.properties?._cl_options_id || 0))) next = await post('cart/change.js', { id: old.key, quantity: 0 });
       next = await syncInstallation(next, takeFlag('ob-installation') === '1' || hasInstallation(next));
-      // Apply the code picked in the announcement bar unless one is already
-      // applied or the customer removed it this visit.
+      // Keep an existing seasonal discount and respect this visit's opt-out.
       let dismissed = false; try { dismissed = Boolean(sessionStorage.getItem(PROMO_DISMISSED_KEY)); } catch {}
       const codes = appliedCodes(next);
       if (!dismissed && next.items.some((i: any) => !isInstallation(i)) && !codes.some(isPromoCode)) {
-        next = (await addCode(next, readPromoCode()))[0];
+        next = (await addCode(next, CHRISTMAS_COUPON.code))[0];
       } else if (next.discount_codes?.some((discount: { code: string }) => isRetiredPromoCode(discount.code))) {
         next = await post('cart/update.js', { discount: codes.join(',') });
       }

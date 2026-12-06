@@ -8,8 +8,7 @@ import { formatPriceWithCurrency, createCheckout, validateCartItemPrices, valida
 import { getInstallationServicePrice, formatMeasurement } from '@/lib/pricing';
 import { buildCheckoutItemRequest } from '@/lib/checkout-item';
 import InstallationServiceInfo from '@/components/product/customization/InstallationServiceInfo';
-import { isPromoCode } from '@/data/promotions';
-import { usePromoCode } from '@/hooks/usePromoCode';
+import { CHRISTMAS_COUPON, isPromoCode } from '@/data/promotions';
 import { CartItem, CartDiscount, CheckoutItemRequest, DEFAULT_CONFIGURATION, Product, ProductConfiguration } from '@/types';
 import { isReplacementVerticalSlatProduct } from '@/lib/vertical-blinds';
 import { findSkylightBlindTypeOption, findSkylightBrandOption } from '@/data/skylight';
@@ -203,23 +202,19 @@ export default function CartPage() {
     setCouponError(null);
   };
 
-  // Apply the code picked in the announcement bar, unless one of those codes is
-  // already applied or the customer removed it this visit.
-  const [promoCode] = usePromoCode();
+  // Keep an existing seasonal discount and respect this visit's opt-out.
   const hasItems = cart.items.length > 0;
-  const appliedPromo = cart.discounts.find((discount) => isPromoCode(discount.code))?.code;
+  const hasPromo = cart.discounts.some((discount) => isPromoCode(discount.code));
   useEffect(() => {
-    if (!hasItems || appliedPromo?.toUpperCase() === promoCode) return;
-    if (!appliedPromo) {
-      try { if (sessionStorage.getItem(PROMO_DISMISSED_KEY)) return; } catch {}
-    }
+    if (!hasItems || hasPromo) return;
+    try { if (sessionStorage.getItem(PROMO_DISMISSED_KEY)) return; } catch {}
     let cancelled = false;
-    validateDiscountCode(promoCode)
+    validateDiscountCode(CHRISTMAS_COUPON.code)
       .then((discount) => { if (!cancelled) applyDiscount(discount); })
       .catch(() => {});
     return () => { cancelled = true; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [hasItems, promoCode, appliedPromo]);
+  }, [hasItems, hasPromo]);
 
   const openEditModal = (item: CartItem) => {
     setEditingItem(item);

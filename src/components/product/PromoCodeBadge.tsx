@@ -1,22 +1,17 @@
 'use client';
 
 import { useState } from 'react';
-import { CHRISTMAS_PROMOTION, PROMO_COUPONS, findPromoCoupon, getPromoPrice } from '@/data/promotions';
+import { CHRISTMAS_COUPON, CHRISTMAS_PROMOTION, getPromoPrice } from '@/data/promotions';
 import { formatPriceWithCurrency } from '@/lib/api';
-import { usePromoCode } from '@/hooks/usePromoCode';
 
-// The code picked in the announcement bar, shown beside the product price.
-// Click to copy.
 const PromoCodeBadge = ({ price, currency = 'GBP', from = false }: { price?: number; currency?: string; from?: boolean }) => {
-  const [code] = usePromoCode();
   const [copied, setCopied] = useState(false);
-  const coupon = findPromoCoupon(code) ?? PROMO_COUPONS[0];
   const codePrice = CHRISTMAS_PROMOTION.enabled && typeof price === 'number' && Number.isFinite(price) && price > 0
-    ? getPromoPrice(price, coupon.percentOff)
+    ? getPromoPrice(price, CHRISTMAS_COUPON.percentOff)
     : null;
 
   const handleCopy = () => {
-    navigator.clipboard.writeText(coupon.code).then(() => {
+    navigator.clipboard.writeText(CHRISTMAS_COUPON.code).then(() => {
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     });
@@ -36,9 +31,9 @@ const PromoCodeBadge = ({ price, currency = 'GBP', from = false }: { price?: num
           <span className="text-[12px] text-muted">with code</span>
         </> : <>
           {CHRISTMAS_PROMOTION.enabled && <span className="text-[10px] font-semibold uppercase tracking-wide text-[#14352b]">{CHRISTMAS_PROMOTION.name} ·</span>}
-          <span className="text-[11px] font-semibold text-primary">Extra {coupon.percentOff}% off</span>
+          <span className="text-[11px] font-semibold text-primary">Extra {CHRISTMAS_COUPON.percentOff}% off</span>
         </>}
-        <span className="text-[12px] font-bold tracking-wider text-foreground">{coupon.code}</span>
+        <span className="text-[12px] font-bold tracking-wider text-foreground">{CHRISTMAS_COUPON.code}</span>
         <span className="text-muted transition-colors group-hover:text-primary">
           {copied ? (
             <svg className="h-3 w-3 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -53,7 +48,7 @@ const PromoCodeBadge = ({ price, currency = 'GBP', from = false }: { price?: num
         </span>
         <span className="sr-only">{copied ? 'Copied' : 'Copy code'}</span>
       </button>
-      {codePrice !== null && <p className="mt-1.5 text-center text-[11px] text-muted lg:text-left">An extra {coupon.percentOff}% off your blind with this code.</p>}
+      {codePrice !== null && <p className="mt-1.5 text-center text-[11px] text-muted lg:text-left">An extra {CHRISTMAS_COUPON.percentOff}% off your blind with this code.</p>}
     </div>
   );
 };
