@@ -12,6 +12,7 @@ import BestSelling from '@/components/home/BestSelling';
 import FAQ from '@/components/home/FAQ';
 import EmailCapture from '@/components/home/EmailCapture';
 import SignupPopup from '@/components/layout/SignupPopup';
+import WhatsAppButton from '@/components/layout/WhatsAppButton';
 import About from '@/app/about/page';
 import Contact from '@/app/contact/page';
 import Guides from '@/app/guides/page';
@@ -48,5 +49,6 @@ export const islands: Record<string, React.ComponentType<any>> = {
   'category-hero': CategoryHero, 'category-info': CategoryInfoSection,
   gallery: ProductGallery, urgency: ProductUrgencyBar, 'product-trust': ProductTrustStrip,
   'blackout-features': BlackoutFeaturesSection, polish: GlobalPolish, 'signup-popup': SignupPopup,
+  'whatsapp-button': WhatsAppButton,
   'collection-design': CollectionDesign, 'collection-grid': CollectionGrid, 'best-seller-grid': BestSellerGrid, delivery: Delivery,
 };

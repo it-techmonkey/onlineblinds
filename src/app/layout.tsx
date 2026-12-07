@@ -10,6 +10,7 @@ import ShopifyAnalytics from '@/components/analytics/ShopifyAnalytics';
 import GtmRouteTracker from '@/components/analytics/GtmRouteTracker';
 import AnnouncementBar from '@/components/layout/AnnouncementBar';
 import SignupPopup from '@/components/layout/SignupPopup';
+import WhatsAppButton from '@/components/layout/WhatsAppButton';
 
 const lora = Lora({
   variable: '--font-cormorant',
@@ -86,6 +87,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           </CartProvider>
         </AuthProvider>
         <SignupPopup />
+        <WhatsAppButton />
       </body>
     </html>
   );

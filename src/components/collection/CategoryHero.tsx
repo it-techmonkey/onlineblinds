@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import { CHRISTMAS_PROMOTION } from '@/data/promotions';
+import { christmasBannerImage } from '@/data/christmas-banner-images';
 
 interface CategoryHeroProps {
   title: string;
@@ -65,7 +66,9 @@ const getHeroImage = (title: string, slug?: string): string => {
 };
 
 export default function CategoryHero({ title, slug, description, productCount }: CategoryHeroProps) {
-  const image = getHeroImage(title, slug);
+  const originalImage = getHeroImage(title, slug);
+  const image = christmasBannerImage(originalImage);
+  const hasChristmasImage = image !== originalImage;
   const isComingSoon = productCount === 0;
 
   return (
@@ -76,13 +79,13 @@ export default function CategoryHero({ title, slug, description, productCount }:
           src={image}
           alt={title}
           fill
-          className="object-cover"
+          className={`object-cover${hasChristmasImage ? ' md:object-[center_56%]' : ''}`}
           priority
         />
       </div>
 
       {/* Gradient Overlay */}
-      <div className="absolute inset-0 z-[1] bg-gradient-to-r from-[rgba(31,41,51,0.7)] via-[rgba(31,41,51,0.34)] to-[rgba(31,41,51,0.12)]" />
+      <div className={`absolute inset-0 z-[1] ${hasChristmasImage ? 'christmas-collection-overlay' : 'bg-gradient-to-r from-[rgba(31,41,51,0.7)] via-[rgba(31,41,51,0.34)] to-[rgba(31,41,51,0.12)]'}`} />
 
       {/* Content Container */}
       <div className="absolute inset-0 z-[2] flex items-center justify-center">

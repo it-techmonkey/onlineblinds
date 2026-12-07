@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { NEWSLETTER_PERCENT_OFF } from '@/data/promotions';
+import { CHRISTMAS_PROMOTION, NEWSLETTER_PERCENT_OFF } from '@/data/promotions';
 import { markSignupDone } from '@/components/layout/SignupPopup';
 
 const EmailCapture = () => {
@@ -48,7 +48,7 @@ const EmailCapture = () => {
   };
 
   return (
-    <section className="border-t border-border bg-foreground py-14 md:py-20">
+    <section className={`border-t border-border bg-foreground py-14 md:py-20${CHRISTMAS_PROMOTION.enabled ? ' christmas-promotional-trim' : ''}`}>
       <div className="mx-auto max-w-7xl px-5 md:px-8">
         <div className="flex flex-col items-center text-center gap-6 md:gap-8">
           {/* Badge */}

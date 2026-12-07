@@ -137,6 +137,24 @@ main {
   border-image: linear-gradient(90deg, transparent 8%, rgb(242 213 161 / 56%), transparent 92%) 1;
 }
 
+.christmas-section-accent {
+  background: linear-gradient(90deg, #a57c42, #dfc092);
+}
+
+.christmas-collection-overlay {
+  background: linear-gradient(90deg, rgb(24 34 31 / 74%), rgb(24 34 31 / 58%) 55%, rgb(24 34 31 / 50%));
+}
+
+@media (min-width: 48rem) {
+  .christmas-collection-overlay {
+    background: linear-gradient(90deg, rgb(24 34 31 / 74%), rgb(24 34 31 / 58%) 52%, rgb(24 34 31 / 10%));
+  }
+}
+
+.christmas-promotional-trim {
+  border-image: linear-gradient(90deg, transparent, rgb(242 213 161 / 50%), transparent) 1;
+}
+
 .christmas-hero-glow {
   position: absolute;
   inset: 0;
