@@ -11,6 +11,7 @@ export const business = {
   vatNumber: '', // VAT registration number, if VAT registered
   email: 'sales@onlineblindsexpress.co.uk',
   phone: '', // Display format, e.g. "01924 000000"
+  whatsapp: '+971 55 876 8357',
   hours: '', // e.g. "Monday to Friday, 9am – 5pm"
   responseTime: '1-3 working days',
   address: {
@@ -28,3 +29,4 @@ export const businessAddressLines = [
 ];
 
 export const businessPhoneHref = business.phone ? `tel:${business.phone.replace(/[^\d+]/g, '')}` : '';
+export const businessWhatsAppHref = business.whatsapp ? `https://wa.me/${business.whatsapp.replace(/\D/g, '')}` : '';

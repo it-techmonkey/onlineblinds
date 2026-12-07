@@ -174,6 +174,7 @@ for (const name of ['about', 'contact', 'guides', 'faq-page', 'warranty', 'priva
 }
 write('snippets/ob-product-trust.liquid', liquidAssets(ssr.renderIsland('product-trust')));
 write('snippets/ob-blackout-features.liquid', liquidAssets(ssr.renderIsland('blackout-features')));
+write('snippets/ob-whatsapp-button.liquid', liquidAssets(ssr.renderIsland('whatsapp-button')));
 write('snippets/ob-runtime.liquid', `<script>window.OnlineBlinds={purchasingEnabled:{{ settings.purchasing_enabled | json }},lpoCheckoutEnabled:{{ settings.lpo_checkout_enabled | json }},installationVariants:[{% for v in all_products['installation-service'].variants %}{id:{{ v.id | json }},title:{{ v.title | json }},price:{{ v.price | json }}}{% unless forloop.last %},{% endunless %}{% endfor %}],routes:${JSON.stringify(routes)},assets:{${Object.entries(assetFiles).map(([url, name]) => `${JSON.stringify(url)}:{{ '${name}' | asset_url | json }}`).join(',')}},minimumPrices:{% render 'ob-minimum-prices-json' %},collectionSlugs:${JSON.stringify(Object.keys(JSON.parse(fs.readFileSync(path.join(themePath, 'assets/ob-catalog-data.json'), 'utf8')).collections))}};</script>`);
 write('snippets/ob-category-heroes.liquid', `{% case collection.handle %}\n${catalogue.collections.map(c => {
   const html = liquidAssets(ssr.renderIsland('category-hero', { title: ssr.COLLECTION_DISPLAY_NAMES[c.handle] || c.title, slug: c.handle, description: ssr.COLLECTION_DESCRIPTIONS[c.handle] || '', productCount: 999999 }));

@@ -4,6 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { CHRISTMAS_COUPON, CHRISTMAS_PROMOTION } from '@/data/promotions';
+import { christmasBannerImage } from '@/data/christmas-banner-images';
 
 interface HeroSlide {
   src: string;
@@ -54,10 +55,27 @@ const christmasSlide: HeroSlide = {
   href: '/collections',
 };
 
-// The sale leads the carousel, followed by the Shopify editor or default slides.
+const newYearSlide: HeroSlide = {
+  src: '/home/hero/hero-new-year.webp',
+  alt: 'Oatmeal Roman blind over a window looking out on a frosty garden',
+  eyebrow: 'New Year',
+  title: 'A fresh look for the New Year',
+  description: 'Made-to-measure blinds for every room.',
+  buttonText: 'Shop All Blinds',
+  href: '/collections',
+};
+
+const seasonalMobileCrops: Record<string, string | undefined> = {
+  '/home/hero/hero-christmas.webp': 'object-right sm:object-center',
+  '/home/hero/hero-new-year.webp': 'object-[94%_center] sm:object-center',
+  '/home/hero/hero-img1.webp': 'object-[90%_center] sm:object-center',
+  '/home/hero/hero-img3.webp': 'object-[78%_center] sm:object-center',
+};
+
+// Seasonal banners lead the Shopify editor or default slides.
 const Hero = ({ customSlides, interval = INTERVAL_MS }: { customSlides?: HeroSlide[]; interval?: number }) => {
   const regularSlides = customSlides?.length ? customSlides : defaultSlides;
-  const slides = CHRISTMAS_PROMOTION.enabled ? [christmasSlide, ...regularSlides] : regularSlides;
+  const slides = CHRISTMAS_PROMOTION.enabled ? [christmasSlide, newYearSlide, ...regularSlides] : regularSlides;
   const [current, setCurrent] = useState(0);
   const [animKey, setAnimKey] = useState(0);
   const [copied, setCopied] = useState(false);
@@ -104,11 +122,11 @@ const Hero = ({ customSlides, interval = INTERVAL_MS }: { customSlides?: HeroSli
           className={`absolute inset-0 transition-opacity duration-1000 ${i === currentIndex ? 'opacity-100 z-0' : 'opacity-0 -z-10'}`}
         >
           <Image
-            src={slide.src}
+            src={christmasBannerImage(slide.src)}
             alt={slide.alt}
             fill
             sizes="100vw"
-            className={`object-cover transition-transform duration-8000 ease-out motion-reduce:transition-none ${slide === christmasSlide ? 'object-[94%_center] sm:object-center' : ''} ${i === currentIndex ? 'scale-105' : 'scale-100'}`}
+            className={`object-cover transition-transform duration-8000 ease-out motion-reduce:transition-none ${CHRISTMAS_PROMOTION.enabled ? seasonalMobileCrops[slide.src] ?? '' : ''} ${i === currentIndex ? 'scale-105' : 'scale-100'}`}
             priority={i === 0}
           />
           {slide === christmasSlide && <span aria-hidden="true" className="christmas-hero-glow" />}

@@ -1,5 +1,6 @@
 ﻿import Image from 'next/image';
 import Link from 'next/link';
+import { CHRISTMAS_PROMOTION } from '@/data/promotions';
 
 const features = [
   {
@@ -56,7 +57,7 @@ const FreeSamples = () => {
         <div className="flex flex-col gap-7 order-2 lg:order-2">
           <div>
             <div className="flex items-center gap-2.5 mb-3">
-              <span className="block w-6 h-0.5 bg-primary rounded-full" />
+              <span className={`block w-6 h-0.5 rounded-full ${CHRISTMAS_PROMOTION.enabled ? 'christmas-section-accent' : 'bg-primary'}`} />
               <p className="text-[11px] font-semibold tracking-[0.14em] uppercase text-primary">Free Samples</p>
             </div>
             <h2 className="font-display font-semibold text-[36px] md:text-[42px] leading-[1.1] tracking-tight text-foreground mb-4">

@@ -1,5 +1,6 @@
 ﻿import Link from 'next/link';
 import Image from 'next/image';
+import { CHRISTMAS_PROMOTION } from '@/data/promotions';
 
 const categoryItems = [
   { label: 'Light Filtering Vertical Blinds', href: '/collections/light-filtering-vertical-blinds', image: '/home/categories/light_filtering_vertical_blinds.webp' },
@@ -19,7 +20,7 @@ const CategoryGrid = () => {
         <div className="flex items-end justify-between mb-10 md:mb-12">
           <div className="flex flex-col gap-2">
             <div className="flex items-center gap-2.5">
-              <span className="block w-6 h-0.5 bg-primary rounded-full" />
+              <span className={`block w-6 h-0.5 rounded-full ${CHRISTMAS_PROMOTION.enabled ? 'christmas-section-accent' : 'bg-primary'}`} />
               <p className="text-[11px] font-semibold tracking-[0.14em] uppercase text-primary">Collections</p>
             </div>
             <h2 className="font-display font-semibold text-[36px] md:text-[40px] leading-[1.1] tracking-tight text-foreground">
