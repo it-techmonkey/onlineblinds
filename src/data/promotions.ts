@@ -28,6 +28,12 @@ export const CHRISTMAS_PROMOTION: { enabled: boolean; name: string; headline: st
   headline: 'Up to 60% off',
 };
 
+/** Scrolling notice above the announcement bar. Turn off once the dates have passed. */
+export const DELIVERY_NOTICE: { enabled: boolean; message: string } = {
+  enabled: true,
+  message: 'All blinds ordered from 12th December will be delivered between 7th and 12th January.',
+};
+
 /** Recognise the retired code in existing carts and direct discount requests. */
 export function isRetiredPromoCode(code: string): boolean {
   return code.trim().toUpperCase() === 'BLKFRIDAY60';

@@ -8,6 +8,8 @@ import { navigationData, NavigationItem, NavigationLink } from '@/data/navigatio
 import { formatPriceWithCurrency } from '@/lib/api';
 import SearchPopover from './SearchPopover';
 
+const B2B_TRADE_URL = 'https://eclipsecore.luminablackoutblinds.com/';
+
 const badgeClasses: Record<'trending' | 'bestseller', string> = {
   trending: 'bg-[#def7e5] text-[#166534]',
   bestseller: 'bg-[#fff1c2] text-[#8a5a00]',
@@ -163,7 +165,7 @@ const Header = () => {
         <div className="flex items-center gap-4 shrink-0">
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="lg:hidden -ml-1.5 rounded-md p-1.5 hover:bg-neutral-100 transition-all duration-200 hover:shadow-sm"
+            className="min-[1180px]:hidden -ml-1.5 rounded-md p-1.5 hover:bg-neutral-100 transition-all duration-200 hover:shadow-sm"
             aria-label="Menu"
           >
             <span className={`block w-5 h-[1.5px] bg-foreground transition-all duration-250 ${mobileMenuOpen ? 'rotate-45 translate-y-[5.5px]' : ''}`} />
@@ -182,12 +184,12 @@ const Header = () => {
         </div>
 
         {/* Center: Desktop Nav */}
-        <nav className="hidden lg:flex items-center gap-0.5 absolute left-1/2 -translate-x-1/2">
+        <nav className="hidden min-[1180px]:flex items-center gap-0.5 xl:absolute xl:left-1/2 xl:-translate-x-1/2">
           {navigationData.map((item, i) => (
             <div key={i} className="group relative flex items-center h-16">
               {item.submenu ? (
                 <>
-                  <button className="relative flex items-center gap-1.5 whitespace-nowrap rounded-md px-3.5 py-2 text-[13.5px] font-medium tracking-[0.01em] text-neutral-700 transition-all duration-200 hover:bg-neutral-50 hover:text-foreground">
+                  <button className="relative flex items-center gap-1.5 whitespace-nowrap rounded-md px-2.5 xl:px-3 py-2 text-[13.5px] font-medium tracking-[0.01em] text-neutral-700 transition-all duration-200 hover:bg-neutral-50 hover:text-foreground">
                     {item.label}
                     <Image
                       src="/icons/CaretDown.svg"
@@ -223,14 +225,22 @@ const Header = () => {
                   </div>
                 </>
               ) : item.href ? (
-                <Link href={item.href} className="whitespace-nowrap rounded-md px-3.5 py-2 text-[13.5px] font-medium tracking-[0.01em] text-neutral-700 transition-all duration-200 hover:bg-neutral-50 hover:text-foreground">
+                <Link href={item.href} className="whitespace-nowrap rounded-md px-2.5 xl:px-3 py-2 text-[13.5px] font-medium tracking-[0.01em] text-neutral-700 transition-all duration-200 hover:bg-neutral-50 hover:text-foreground">
                   {item.label}
                 </Link>
               ) : (
-                <span className="whitespace-nowrap px-3.5 py-2 text-[13.5px] font-medium text-neutral-700">{item.label}</span>
+                <span className="whitespace-nowrap px-2.5 xl:px-3 py-2 text-[13.5px] font-medium text-neutral-700">{item.label}</span>
               )}
             </div>
           ))}
+          <a
+            href={B2B_TRADE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="whitespace-nowrap rounded-md px-2.5 xl:px-3 py-2 text-[13.5px] font-medium tracking-[0.01em] text-neutral-700 transition-all duration-200 hover:bg-neutral-50 hover:text-foreground"
+          >
+            B2B Trade
+          </a>
         </nav>
 
         {/* Right: Icons */}
@@ -382,12 +392,21 @@ const Header = () => {
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
         <>
-          <div className="lg:hidden fixed inset-0 top-16 bg-black/25 z-40 animate-fade-in backdrop-blur-[2px]" onClick={() => setMobileMenuOpen(false)} />
-          <div className="lg:hidden absolute top-full left-0 z-50 w-full animate-slide-up-fade border-t border-border/80 bg-white shadow-[0_18px_36px_rgba(17,17,17,0.12)]">
+          <div className="min-[1180px]:hidden fixed inset-0 top-16 bg-black/25 z-40 animate-fade-in backdrop-blur-[2px]" onClick={() => setMobileMenuOpen(false)} />
+          <div className="min-[1180px]:hidden absolute top-full left-0 z-50 w-full animate-slide-up-fade border-t border-border/80 bg-white shadow-[0_18px_36px_rgba(17,17,17,0.12)]">
             <div className="px-5 py-2 max-h-[calc(100vh-64px)] overflow-y-auto">
               {navigationData.map((item, i) => (
                 <MobileMenuItem key={i} item={item} onClose={() => setMobileMenuOpen(false)} />
               ))}
+              <a
+                href={B2B_TRADE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block py-4 text-[13px] font-medium text-foreground hover:text-primary"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                B2B Trade
+              </a>
             </div>
           </div>
         </>

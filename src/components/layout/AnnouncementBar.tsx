@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { CHRISTMAS_COUPON, CHRISTMAS_PROMOTION } from '@/data/promotions';
+import DeliveryNotice from './DeliveryNotice';
 
 const AnnouncementBar = () => {
   const [copied, setCopied] = useState(false);
@@ -18,6 +19,8 @@ const AnnouncementBar = () => {
   };
 
   return (
+    <>
+    <DeliveryNotice />
     <div className={`relative z-[60] border-b border-white/10 text-white ${CHRISTMAS_PROMOTION.enabled ? 'christmas-announcement' : 'bg-[#191919]'}`}>
       <div className="relative mx-auto grid max-w-7xl grid-cols-[1fr_auto] items-center gap-x-2 gap-y-1.5 px-3 py-2 text-center md:flex md:flex-wrap md:justify-center md:gap-x-3 md:px-8 md:py-2.5">
 
@@ -72,6 +75,7 @@ const AnnouncementBar = () => {
         </Link>
       </div>
     </div>
+    </>
   );
 };
 

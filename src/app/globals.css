@@ -131,6 +131,31 @@ main {
 }
 .animate-slide-up-fade { animation: slide-up-fade 0.62s var(--motion-ease-emphasized) both; }
 
+/* Scrolling delivery notice */
+.delivery-notice-track {
+  display: flex;
+  width: max-content;
+  animation: delivery-notice-scroll 40s linear infinite;
+}
+.delivery-notice:hover .delivery-notice-track { animation-play-state: paused; }
+.delivery-notice-half {
+  display: flex;
+  flex-shrink: 0;
+  min-width: 100vw;
+  justify-content: space-around;
+  white-space: nowrap;
+}
+@keyframes delivery-notice-scroll {
+  to { transform: translateX(-50%); }
+}
+/* Reduced motion: show the message once, still and wrapping. */
+@media (prefers-reduced-motion: reduce) {
+  .delivery-notice-track { width: auto; animation: none; }
+  .delivery-notice-half { flex-shrink: 1; min-width: 0; width: 100%; white-space: normal; text-align: center; }
+  .delivery-notice-half + .delivery-notice-half,
+  .delivery-notice-half > p + p { display: none; }
+}
+
 /* Christmas sale accents */
 .christmas-announcement {
   background: linear-gradient(105deg, #102e25, #1a3d30 53%, #102e25);
