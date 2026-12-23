@@ -31,7 +31,7 @@ export const CHRISTMAS_PROMOTION: { enabled: boolean; name: string; headline: st
 /** Scrolling notice above the announcement bar. Turn off once the dates have passed. */
 export const DELIVERY_NOTICE: { enabled: boolean; message: string } = {
   enabled: true,
-  message: 'All blinds ordered from 12th December will be delivered between 7th and 12th January.',
+  message: 'All blinds ordered from 11th December will be delivered between 7th and 12th January.',
 };
 
 /** Recognise the retired code in existing carts and direct discount requests. */
